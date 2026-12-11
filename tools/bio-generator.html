@@ -2,91 +2,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Bio Generator - AI Smart Hub</title>
-    <link rel="stylesheet" href="../style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Bio Generator | AI Smart Hub</title>
+  <link rel="stylesheet" href="../style.css">
 
-    <style>
-        .tool-container {
-            max-width: 700px;
-            margin: 60px auto;
-            padding: 30px;
-            background: #15152b;
-            border-radius: 15px;
-        }
+  <style>
+    .tool-container {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 30px;
+      background: #15152b;
+      border: 1px solid #282943;
+      border-radius: 15px;
+    }
 
-        input, select {
-            width: 100%;
-            padding: 14px;
-            margin: 12px 0;
-            border: 1px solid #444;
-            border-radius: 8px;
-            background: #20203a;
-            color: white;
-            box-sizing: border-box;
-        }
+    input, select {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border: 1px solid #444;
+      border-radius: 8px;
+      background: #20203a;
+      color: white;
+      box-sizing: border-box;
+      font: inherit;
+    }
 
-        button {
-            padding: 13px 25px;
-            background: #7655ff;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+    button {
+      padding: 13px 25px;
+      background: #7655ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
 
-        #result {
-            margin-top: 20px;
-            padding: 15px;
-            background: #20203a;
-            border-radius: 8px;
-            line-height: 1.8;
-        }
-    </style>
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #20203a;
+      border-radius: 8px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #c4b5fd;
+    }
+  </style>
 </head>
 
 <body>
+  <header class="navbar">
+    <a href="../index.html" class="logo">AI <span>Smart Hub</span></a>
+    <a href="../index.html">Home</a>
+  </header>
 
-    <div class="tool-container">
-        <h1>AI Bio Generator</h1>
-        <p>Create a simple social media bio.</p>
+  <main class="tool-container">
+    <h1>AI Bio Generator ✨</h1>
+    <p>Create an AI-powered social media bio.</p>
 
-        <input type="text" id="name" placeholder="Enter your name">
+    <input
+      type="text"
+      id="name"
+      maxlength="100"
+      placeholder="Enter your name"
+    >
 
-        <input type="text" id="interest"
-            placeholder="Your interest (e.g. Technology, Education)">
+    <input
+      type="text"
+      id="interest"
+      maxlength="300"
+      placeholder="Your interest (e.g. Technology, Education)"
+    >
 
-        <select id="platform">
-            <option value="Instagram">Instagram</option>
-            <option value="Facebook">Facebook</option>
-            <option value="TikTok">TikTok</option>
-        </select>
+    <select id="platform">
+      <option value="Instagram">Instagram</option>
+      <option value="Facebook">Facebook</option>
+      <option value="TikTok">TikTok</option>
+    </select>
 
-        <button onclick="generateBio()">Generate Bio</button>
+    <button id="generateBtn" onclick="generateBio()">
+      Generate Bio
+    </button>
 
-        <div id="result">Your bio will appear here.</div>
-    </div>
+    <div id="result">Your AI-generated bio will appear here.</div>
+  </main>
 
-    <script>
-        function generateBio() {
-            const name = document.getElementById("name").value.trim();
-            const interest = document.getElementById("interest").value.trim();
-            const platform = document.getElementById("platform").value;
-            const result = document.getElementById("result");
+  <script>
+    async function generateBio() {
+      const name = document.getElementById("name").value.trim();
+      const interest = document.getElementById("interest").value.trim();
+      const platform = document.getElementById("platform").value;
+      const result = document.getElementById("result");
+      const button = document.getElementById("generateBtn");
 
-            if (!name || !interest) {
-                result.innerText = "Please enter your name and interest.";
-                return;
-            }
+      if (!name || !interest) {
+        result.textContent = "Please enter your name and interest.";
+        return;
+      }
 
-            result.innerText =
-                "✨ " + name +
-                "\n💡 Passionate about " + interest +
-                "\n🚀 Sharing ideas and inspiration" +
-                "\n📱 " + platform + " Creator";
+      button.disabled = true;
+      button.textContent = "Generating...";
+      result.textContent = "AI is creating your bio. Please wait...";
+
+      try {
+        const response = await fetch(
+          "https://ai-smart-hub-api.mukarmiokhan3214.workers.dev",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              topic: "Create a creative, attractive and concise " +
+                platform + " profile bio for the name " + name +
+                ". Their interests are " + interest +
+                ". Include suitable emojis. Make it ready to copy and use.",
+              type: "short social media profile bio"
+            })
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Something went wrong.");
         }
-    </script>
 
+        result.textContent = data.text || "No bio was generated.";
+
+      } catch (error) {
+        result.textContent =
+          "Error: " + error.message +
+          "\nPlease try again later.";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Generate Bio";
+      }
+    }
+  </script>
 </body>
 </html>
