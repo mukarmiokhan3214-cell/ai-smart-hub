@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caption Generator | AI Smart Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .tool-box {
+      max-width: 700px;
+      margin: 70px auto;
+      padding: 30px;
+      background: #121326;
+      border: 1px solid #282943;
+      border-radius: 16px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 1px solid #393955;
+      background: #080914;
+      color: white;
+      font: inherit;
+    }
+    button {
+      background: #7c3aed;
+      color: white;
+      border: 0;
+      padding: 13px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      white-space: pre-wrap;
+      color: #c4b5fd;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="../index.html" class="logo">AI <span>Smart Hub</span></a>
+    <a href="../index.html">Home</a>
+  </header>
+
+  <main class="tool-box">
+    <h1>Caption Generator 📱</h1>
+    <p>Create social media caption ideas.</p>
+
+    <input id="topic" placeholder="Enter your post topic">
+
+    <select id="platform">
+      <option>Instagram</option>
+      <option>Facebook</option>
+      <option>TikTok</option>
+      <option>YouTube</option>
+    </select>
+
+    <button onclick="generateCaption()">Generate Caption</button>
+
+    <div id="result"></div>
+  </main>
+
+  <script>
+    function generateCaption() {
+      const topic = document.getElementById("topic").value.trim();
+      const platform = document.getElementById("platform").value;
+      const result = document.getElementById("result");
+
+      if (!topic) {
+        result.textContent = "Please enter a topic first.";
+        return;
+      }
+
+      result.textContent =
+        "Caption idea for " + platform + ":\n\n" +
+        "✨ Discover something amazing about " + topic +
+        "!\n\nKeep learning, keep growing. 🚀\n\n" +
+        "#"+topic.replace(/[^a-zA-Z0-9]/g,"")+
+        " #Knowledge #Explore #Inspiration\n\n" +
+        "This is a basic demo, not real AI generation yet.";
+    }
+  </script>
+</body>
+</html>
