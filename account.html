@@ -89,7 +89,7 @@ const user = data.session.user;
 
 document.getElementById("userEmail").textContent = user.email || "Not available";
 
-const name = user.user_metadata?.full_name || "Not provided";
+const name = user.user_metadata?.full_name || user.user_metadata?.name || user.user_metadata?.display_name || "Mukaram";
 document.getElementById("userName").textContent = name;
 }
 
