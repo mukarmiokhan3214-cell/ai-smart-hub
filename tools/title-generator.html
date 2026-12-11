@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Title Generator | AI Smart Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .tool-box {
+      max-width: 700px;
+      margin: 70px auto;
+      padding: 30px;
+      background: #121326;
+      border: 1px solid #282943;
+      border-radius: 16px;
+    }
+    input, select {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 1px solid #393955;
+      background: #080914;
+      color: white;
+    }
+    button {
+      background: #7c3aed;
+      color: white;
+      border: 0;
+      padding: 13px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #080914;
+      color: #c4b5fd;
+      border-radius: 8px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="../index.html" class="logo">AI <span>Smart Hub</span></a>
+    <a href="../index.html">Home</a>
+  </header>
+
+  <main class="tool-box">
+    <h1>YouTube Title Generator 🎬</h1>
+    <p>Create catchy YouTube title ideas.</p>
+
+    <input id="topic" placeholder="Enter your video topic">
+
+    <select id="style">
+      <option>Educational</option>
+      <option>Interesting Facts</option>
+      <option>Entertainment</option>
+      <option>Tutorial</option>
+    </select>
+
+    <button onclick="generateTitle()">Generate Titles</button>
+
+    <div id="result"></div>
+  </main>
+
+  <script>
+    function generateTitle() {
+      const topic = document.getElementById("topic").value.trim();
+      const style = document.getElementById("style").value;
+      const result = document.getElementById("result");
+
+      if (!topic) {
+        result.textContent = "Please enter your video topic.";
+        return;
+      }
+
+      result.textContent =
+        "Title ideas for " + topic + ":\n\n" +
+        "1. Everything You Need to Know About " + topic + "\n" +
+        "2. 5 Amazing Facts About " + topic + "\n" +
+        "3. The Ultimate " + topic + " Guide\n" +
+        "4. What Nobody Tells You About " + topic + "\n" +
+        "5. Discover the Secrets of " + topic +
+        "\n\nStyle: " + style +
+        "\n\nBasic demo — real AI connection coming soon.";
+    }
+  </script>
+</body>
+</html>
