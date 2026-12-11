@@ -4,19 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login | AI Smart Hub</title>
+<title>AI Smart Hub | Login</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-font-family:Arial,sans-serif;
-background:linear-gradient(135deg,#080b18,#15102b,#080b18);
-color:white;min-height:100vh;
-display:flex;align-items:center;justify-content:center;padding:20px
+font-family:Arial,sans-serif;background:linear-gradient(135deg,#080b18,#15102b);
+color:white;min-height:100vh;display:flex;align-items:center;
+justify-content:center;padding:20px
 }
 .container{
-width:100%;max-width:420px;background:#111629;
-padding:35px;border:1px solid #34305c;
-border-radius:18px;box-shadow:0 15px 50px #0008
+width:100%;max-width:420px;background:#111629;padding:32px;
+border:1px solid #34305c;border-radius:18px;
+box-shadow:0 15px 50px #0008
 }
 .logo{text-align:center;font-size:27px;font-weight:bold;margin-bottom:8px}
 .logo span{color:#a78bfa}
@@ -29,8 +29,8 @@ border-radius:8px;cursor:pointer;font-weight:bold
 .tabs button.active{background:#7547dc;color:white}
 label{display:block;margin:14px 0 7px;font-size:14px}
 input{
-width:100%;padding:13px;background:#090e1d;border:1px solid #343b55;
-border-radius:8px;color:white;outline:none
+width:100%;padding:13px;background:#090e1d;
+border:1px solid #343b55;border-radius:8px;color:white;outline:none
 }
 input:focus{border-color:#9b7af5}
 .submit{
@@ -38,13 +38,15 @@ width:100%;padding:14px;margin-top:22px;background:#7547dc;
 border:0;border-radius:8px;color:white;font-weight:bold;
 font-size:16px;cursor:pointer
 }
-.submit:hover{background:#8c65ee}
+.submit:disabled{opacity:.6;cursor:wait}
 .forgot{text-align:right;margin-top:12px}
-.forgot button{background:none;border:0;color:#b69aff;cursor:pointer}
-.message{text-align:center;color:#b69aff;font-size:13px;margin-top:15px}
+.forgot button,.back button{
+background:none;border:0;color:#b69aff;cursor:pointer
+}
+.message{text-align:center;color:#b69aff;font-size:13px;margin-top:15px;line-height:1.5}
+.hidden{display:none!important}
 .back{text-align:center;margin-top:25px}
 .back a{color:#b69aff;text-decoration:none}
-.hidden{display:none}
 </style>
 </head>
 <body>
@@ -52,56 +54,209 @@ font-size:16px;cursor:pointer
   <div class="logo">AI <span>Smart Hub</span></div>
   <p class="subtitle">Welcome! Access your AI tools.</p>
 
-  <div class="tabs">
+  <div class="tabs" id="tabs">
     <button id="loginTab" class="active" onclick="showForm('login')">Login</button>
     <button id="signupTab" onclick="showForm('signup')">Sign Up</button>
   </div>
 
-  <form id="loginForm" onsubmit="demoSubmit(event,'Login')">
+  <form id="loginForm">
     <label>Email Address</label>
-    <input type="email" placeholder="Enter your email" required>
+    <input id="loginEmail" type="email" required placeholder="Enter your email">
     <label>Password</label>
-    <input type="password" placeholder="Enter your password" required>
+    <input id="loginPassword" type="password" required placeholder="Enter password">
     <div class="forgot">
       <button type="button" onclick="showForm('forgot')">Forgot Password?</button>
     </div>
     <button class="submit" type="submit">Login</button>
   </form>
 
-  <form id="signupForm" class="hidden" onsubmit="demoSubmit(event,'Sign Up')">
+  <form id="signupForm" class="hidden">
     <label>Full Name</label>
-    <input type="text" placeholder="Enter your name" required>
+    <input id="signupName" type="text" required placeholder="Enter your name">
     <label>Email Address</label>
-    <input type="email" placeholder="Enter your email" required>
+    <input id="signupEmail" type="email" required placeholder="Enter your email">
     <label>Password</label>
-    <input type="password" minlength="8" placeholder="At least 8 characters" required>
+    <input id="signupPassword" type="password" minlength="8" required placeholder="At least 8 characters">
     <button class="submit" type="submit">Create Account</button>
   </form>
 
-  <form id="forgotForm" class="hidden" onsubmit="demoSubmit(event,'Password reset')">
-    <label>Email Address</label>
-    <input type="email" placeholder="Enter your registered email" required>
-    <button class="submit" type="submit">Reset Password</button>
+  <form id="forgotForm" class="hidden">
+    <label>Registered Email</label>
+    <input id="forgotEmail" type="email" required placeholder="Enter your email">
+    <button class="submit" type="submit">Send Reset Link</button>
   </form>
+
+  <form id="resetForm" class="hidden">
+    <label>New Password</label>
+    <input id="newPassword" type="password" minlength="8" required placeholder="Enter new password">
+    <button class="submit" type="submit">Update Password</button>
+  </form>
+
+  <div id="userPanel" class="hidden">
+    <h3 style="text-align:center;margin:15px 0">You are logged in!</h3>
+    <p id="userEmail" style="text-align:center;color:#aaa"></p>
+    <button class="submit" onclick="logout()">Logout</button>
+  </div>
 
   <p id="message" class="message"></p>
   <div class="back"><a href="index.html">← Back to Home</a></div>
 </div>
 
 <script>
+const SUPABASE_URL = "https://runtlgspwkfwulhpouxo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_30tEWzBmgfJezh-bHMk8Yg_hIGC5RqE";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+function showMessage(message){
+  $("message").textContent = message;
+}
+
 function showForm(type){
-  document.getElementById('loginForm').classList.toggle('hidden',type!=='login');
-  document.getElementById('signupForm').classList.toggle('hidden',type!=='signup');
-  document.getElementById('forgotForm').classList.toggle('hidden',type!=='forgot');
-  document.getElementById('loginTab').classList.toggle('active',type==='login');
-  document.getElementById('signupTab').classList.toggle('active',type==='signup');
-  document.getElementById('message').textContent='';
+  ["login","signup","forgot","reset"].forEach(name=>{
+    $(name+"Form").classList.toggle("hidden",name!==type);
+  });
+
+  $("tabs").classList.toggle("hidden",type==="forgot"||type==="reset");
+  $("loginTab").classList.toggle("active",type==="login");
+  $("signupTab").classList.toggle("active",type==="signup");
+  showMessage("");
 }
-function demoSubmit(event,action){
-  event.preventDefault();
-  document.getElementById('message').textContent=
-  'Demo only: Backend authentication is not connected yet.';
+
+async function setLoading(form,loading){
+  const button=form.querySelector(".submit");
+  button.disabled=loading;
+  button.textContent=loading?"Please wait...":
+    form.dataset.originalText;
 }
+
+["loginForm","signupForm","forgotForm","resetForm"].forEach(id=>{
+  const form=$(id);
+  form.dataset.originalText=form.querySelector(".submit").textContent;
+});
+
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form=e.target;
+  await setLoading(form,true);
+  try{
+    const {data,error}=await client.auth.signInWithPassword({
+      email:$("loginEmail").value.trim(),
+      password:$("loginPassword").value
+    });
+    if(error) throw error;
+    showMessage("Login successful!");
+    updateUser(data.user);
+  }catch(error){
+    showMessage(error.message);
+  }finally{
+    await setLoading(form,false);
+  }
+});
+
+$("signupForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form=e.target;
+  await setLoading(form,true);
+  try{
+    const {data,error}=await client.auth.signUp({
+      email:$("signupEmail").value.trim(),
+      password:$("signupPassword").value,
+      options:{
+        data:{full_name:$("signupName").value.trim()},
+        emailRedirectTo:location.origin+location.pathname
+      }
+    });
+    if(error) throw error;
+
+    if(data.session){
+      updateUser(data.user);
+      showMessage("Account created successfully!");
+    }else{
+      showMessage("Account created! Please check your email and confirm your account.");
+    }
+  }catch(error){
+    showMessage(error.message);
+  }finally{
+    await setLoading(form,false);
+  }
+});
+
+$("forgotForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form=e.target;
+  await setLoading(form,true);
+  try{
+    const {error}=await client.auth.resetPasswordForEmail(
+      $("forgotEmail").value.trim(),
+      {redirectTo:location.origin+location.pathname+"?mode=reset"}
+    );
+    if(error) throw error;
+    showMessage("If the email is registered, a password reset link will be sent.");
+  }catch(error){
+    showMessage(error.message);
+  }finally{
+    await setLoading(form,false);
+  }
+});
+
+$("resetForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form=e.target;
+  await setLoading(form,true);
+  try{
+    const {error}=await client.auth.updateUser({
+      password:$("newPassword").value
+    });
+    if(error) throw error;
+    showMessage("Password updated! You can now use your new password.");
+    history.replaceState({},document.title,location.pathname);
+    showForm("login");
+  }catch(error){
+    showMessage(error.message);
+  }finally{
+    await setLoading(form,false);
+  }
+});
+
+function updateUser(user){
+  $("userPanel").classList.remove("hidden");
+  $("tabs").classList.add("hidden");
+  ["loginForm","signupForm","forgotForm","resetForm"].forEach(id=>{
+    $(id).classList.add("hidden");
+  });
+  $("userEmail").textContent=user.email||"";
+}
+
+async function logout(){
+  const {error}=await client.auth.signOut();
+  if(error){showMessage(error.message);return;}
+  $("userPanel").classList.add("hidden");
+  showForm("login");
+  showMessage("You have logged out.");
+}
+
+client.auth.onAuthStateChange((event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){
+    showForm("reset");
+  }else if(session){
+    updateUser(session.user);
+  }
+});
+
+(async()=>{
+  if(new URLSearchParams(location.search).get("mode")==="reset"){
+    showForm("reset");
+    return;
+  }
+  const {data}=await client.auth.getSession();
+  if(data.session) updateUser(data.session.user);
+})();
 </script>
 </body>
 </html>
