@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Text Writer | AI Smart Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .writer {
+      max-width: 750px;
+      margin: 70px auto;
+      padding: 25px;
+      background: #121326;
+      border: 1px solid #282943;
+      border-radius: 16px;
+    }
+    .writer textarea, .writer select {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      background: #080914;
+      color: white;
+      border: 1px solid #393955;
+      border-radius: 8px;
+      font: inherit;
+    }
+    .writer textarea { min-height: 140px; }
+    .writer button {
+      padding: 13px 20px;
+      background: #7c3aed;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #result {
+      white-space: pre-wrap;
+      margin-top: 20px;
+      color: #c4b5fd;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="../index.html" class="logo">AI <span>Smart Hub</span></a>
+    <a href="../index.html">Home</a>
+  </header>
+
+  <main class="writer">
+    <h1>AI Text Writer ✍️</h1>
+    <p>Enter your topic to create a text draft.</p>
+
+    <textarea id="topic" placeholder="Enter your topic..."></textarea>
+
+    <select id="type">
+      <option value="paragraph">Paragraph</option>
+      <option value="article outline">Article outline</option>
+      <option value="short description">Short description</option>
+    </select>
+
+    <button onclick="generateText()">Generate Text</button>
+    <div id="result"></div>
+  </main>
+
+  <script>
+    function generateText() {
+      const topic = document.getElementById("topic").value.trim();
+      const type = document.getElementById("type").value;
+      const result = document.getElementById("result");
+
+      if (!topic) {
+        result.textContent = "Please enter a topic first.";
+        return;
+      }
+
+      result.textContent =
+        "Your " + type + " topic is: " + topic +
+        "\n\nThis is a basic demo. Connect a secure AI API backend to generate real AI content.";
+    }
+  </script>
+</body>
+</html>
