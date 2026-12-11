@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Email Writer | AI Smart Hub</title>
   <link rel="stylesheet" href="../style.css">
+
   <style>
     .tool-box {
       max-width: 700px;
@@ -15,6 +16,7 @@
       border: 1px solid #282943;
       border-radius: 16px;
     }
+
     input, select, textarea {
       width: 100%;
       padding: 14px;
@@ -24,8 +26,11 @@
       background: #080914;
       color: white;
       font: inherit;
+      box-sizing: border-box;
     }
+
     textarea { min-height: 110px; }
+
     button {
       background: #7c3aed;
       color: white;
@@ -34,6 +39,12 @@
       border-radius: 8px;
       cursor: pointer;
     }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     #result {
       margin-top: 20px;
       padding: 15px;
@@ -41,9 +52,11 @@
       color: #c4b5fd;
       border-radius: 8px;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
   </style>
 </head>
+
 <body>
   <header class="navbar">
     <a href="../index.html" class="logo">AI <span>Smart Hub</span></a>
@@ -52,11 +65,16 @@
 
   <main class="tool-box">
     <h1>AI Email Writer ✉️</h1>
-    <p>Create professional email drafts.</p>
+    <p>Create professional AI-generated email drafts.</p>
 
-    <input id="recipient" placeholder="Who is the email for?">
-    <input id="subject" placeholder="Email subject">
-    <textarea id="details" placeholder="What do you want to say?"></textarea>
+    <input id="recipient" maxlength="150"
+      placeholder="Who is the email for?">
+
+    <input id="subject" maxlength="200"
+      placeholder="Email subject">
+
+    <textarea id="details" maxlength="2000"
+      placeholder="What do you want to say?"></textarea>
 
     <select id="tone">
       <option>Professional</option>
@@ -65,32 +83,69 @@
       <option>Simple</option>
     </select>
 
-    <button onclick="generateEmail()">Generate Email</button>
+    <button id="generateBtn" onclick="generateEmail()">
+      Generate Email
+    </button>
 
     <div id="result"></div>
   </main>
 
   <script>
-    function generateEmail() {
+    async function generateEmail() {
       const recipient = document.getElementById("recipient").value.trim();
       const subject = document.getElementById("subject").value.trim();
       const details = document.getElementById("details").value.trim();
       const tone = document.getElementById("tone").value;
       const result = document.getElementById("result");
+      const button = document.getElementById("generateBtn");
 
       if (!recipient || !subject || !details) {
         result.textContent = "Please complete all fields.";
         return;
       }
 
-      result.textContent =
-        "Subject: " + subject + "\n\n" +
-        "Dear " + recipient + ",\n\n" +
-        details + "\n\n" +
-        "Thank you for your time.\n\n" +
-        "Best regards,\n[Your Name]\n\n" +
-        "Selected tone: " + tone +
-        "\n\nBasic demo — real AI connection coming soon.";
+      button.disabled = true;
+      button.textContent = "Generating...";
+      result.textContent = "AI is writing your email. Please wait...";
+
+      try {
+        const response = await fetch(
+          "https://ai-smart-hub-api.mukarmiokhan3214.workers.dev",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              topic:
+                "Write an email addressed to " + recipient +
+                ". Email subject: " + subject +
+                ". Main message and details: " + details +
+                ". Use a " + tone +
+                " tone. Include an appropriate greeting, clear body, " +
+                "polite closing and [Your Name] as the signature. " +
+                "Make it ready to copy and send.",
+              type: "complete email draft"
+            })
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Something went wrong.");
+        }
+
+        result.textContent = data.text || "No email was generated.";
+
+      } catch (error) {
+        result.textContent =
+          "Error: " + error.message +
+          "\nPlease try again later.";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Generate Email";
+      }
     }
   </script>
 </body>
