@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account | AI Smart Hub</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#080b18,#15102b);
+color:white;min-height:100vh;
+display:flex;align-items:center;justify-content:center;padding:20px
+}
+.card{
+width:100%;max-width:460px;background:#111629;
+border:1px solid #34305c;border-radius:18px;
+padding:35px;box-shadow:0 15px 50px #0008
+}
+h1{text-align:center;margin-bottom:10px}
+.subtitle{text-align:center;color:#aaa;margin-bottom:30px}
+.info{
+background:#090e1d;padding:17px;
+border-radius:10px;margin-bottom:15px;
+border:1px solid #343b55
+}
+.label{color:#aaa;font-size:13px;margin-bottom:8px}
+.value{font-size:16px;overflow-wrap:anywhere}
+.status{color:#4ade80;font-weight:bold}
+button,a{
+display:block;width:100%;padding:13px;
+border:0;border-radius:8px;text-align:center;
+text-decoration:none;font-weight:bold;cursor:pointer;
+margin-top:15px;font-size:15px
+}
+.logout{background:#7547dc;color:white}
+.home{background:#25203b;color:white}
+.message{text-align:center;color:#b69aff;margin-top:15px}
+</style>
+</head>
+
+<body>
+<div class="card">
+<h1>My Account</h1>
+<p class="subtitle">Welcome to AI Smart Hub!</p>
+
+<div class="info">
+<div class="label">Full Name</div>
+<div class="value" id="userName">Loading...</div>
+</div>
+
+<div class="info">
+<div class="label">Email Address</div>
+<div class="value" id="userEmail">Loading...</div>
+</div>
+
+<div class="info">
+<div class="label">Account Status</div>
+<div class="value status">Active</div>
+</div>
+
+<button class="logout" id="logoutButton">Logout</button>
+<a href="index.html" class="home">Back to Home</a>
+
+<p class="message" id="message"></p>
+</div>
+
+<script>
+const SUPABASE_URL = "https://runtlgspwkfwulhpouxo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_30tEWzBmgfJezh-bHMk8Yg_hIGC5RqE";
+
+const client = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+async function loadAccount(){
+const {data,error} = await client.auth.getSession();
+
+if(error || !data.session){
+location.replace("login.html");
+return;
+}
+
+const user = data.session.user;
+
+document.getElementById("userEmail").textContent = user.email || "Not available";
+
+const name = user.user_metadata?.full_name || "Not provided";
+document.getElementById("userName").textContent = name;
+}
+
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+const button = document.getElementById("logoutButton");
+button.disabled = true;
+button.textContent = "Please wait...";
+
+const {error} = await client.auth.signOut();
+
+if(error){
+document.getElementById("message").textContent = error.message;
+button.disabled = false;
+button.textContent = "Logout";
+return;
+}
+
+location.replace("login.html");
+});
+
+client.auth.onAuthStateChange((event,session)=>{
+if(!session){
+location.replace("login.html");
+}
+});
+
+loadAccount();
+</script>
+</body>
+</html>
