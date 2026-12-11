@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,22 +9,38 @@
   <meta name="description" content="Discover useful AI tools for writing, captions, bios, emails, paraphrasing, grammar checking, blogs and YouTube scripts.">
   <link rel="stylesheet" href="style.css">
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
-    .login-nav {
+    .login-nav, .account-nav, .logout-nav {
       display: inline-block;
-      padding: 10px 20px;
-      margin-left: 15px;
+      padding: 10px 18px;
+      margin-left: 10px;
       background: linear-gradient(135deg, #7547dc, #a16bff);
       color: white !important;
       text-decoration: none;
+      border: 0;
       border-radius: 8px;
       font-weight: bold;
-      transition: 0.3s;
+      cursor: pointer;
     }
 
-    .login-nav:hover {
+    .logout-nav {
+      background: #29243d;
+    }
+
+    .login-nav:hover, .account-nav:hover, .logout-nav:hover {
       opacity: 0.85;
-      transform: translateY(-2px);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    #accountEmail {
+      color: #b69aff;
+      font-size: 13px;
+      margin-left: 8px;
     }
   </style>
 </head>
@@ -35,7 +52,20 @@
       <a href="#home">Home</a>
       <a href="#tools">AI Tools</a>
       <a href="#about">About</a>
-      <a href="login.html" class="login-nav">Login / Sign Up</a>
+
+      <a href="login.html" id="loginButton" class="login-nav">
+        Login / Sign Up
+      </a>
+
+      <a href="login.html" id="accountButton" class="account-nav hidden">
+        My Account
+      </a>
+
+      <button id="logoutButton" class="logout-nav hidden" type="button">
+        Logout
+      </button>
+
+      <span id="accountEmail"></span>
     </nav>
   </header>
 
@@ -141,5 +171,62 @@
   </footer>
 
   <script src="script.js"></script>
+
+  <script>
+    const SUPABASE_URL = "https://runtlgspwkfwulhpouxo.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_30tEWzBmgfJezh-bHMk8Yg_hIGC5RqE";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const loginButton = document.getElementById("loginButton");
+    const accountButton = document.getElementById("accountButton");
+    const logoutButton = document.getElementById("logoutButton");
+    const accountEmail = document.getElementById("accountEmail");
+
+    function updateNavbar(user) {
+      if (user) {
+        loginButton.classList.add("hidden");
+        accountButton.classList.remove("hidden");
+        logoutButton.classList.remove("hidden");
+        accountEmail.textContent = user.email || "";
+      } else {
+        loginButton.classList.remove("hidden");
+        accountButton.classList.add("hidden");
+        logoutButton.classList.add("hidden");
+        accountEmail.textContent = "";
+      }
+    }
+
+    logoutButton.addEventListener("click", async () => {
+      logoutButton.disabled = true;
+
+      const { error } = await supabaseClient.auth.signOut();
+
+      logoutButton.disabled = false;
+
+      if (error) {
+        alert("Logout failed: " + error.message);
+      } else {
+        updateNavbar(null);
+        alert("You have logged out successfully!");
+      }
+    });
+
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      updateNavbar(session ? session.user : null);
+    });
+
+    (async () => {
+      const { data, error } = await supabaseClient.auth.getSession();
+
+      if (!error) {
+        updateNavbar(data.session ? data.session.user : null);
+      }
+    })();
+  </script>
+
 </body>
 </html>
