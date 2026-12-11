@@ -1,167 +1,101 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Account | AI Smart Hub</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#080b18,#15102b);
+color:white;min-height:100vh;
+display:flex;align-items:center;justify-content:center;padding:20px
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #080b18, #15102b);
-  color: white;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+.card{
+width:100%;max-width:460px;background:#111629;
+border:1px solid #34305c;border-radius:18px;
+padding:32px;box-shadow:0 15px 50px #0008
 }
-
-.card {
-  width: 100%;
-  max-width: 460px;
-  background: #111629;
-  border: 1px solid #34305c;
-  border-radius: 18px;
-  padding: 35px;
-  box-shadow: 0 15px 50px #0008;
+.logo{text-align:center;font-size:26px;font-weight:bold;margin-bottom:10px}
+.logo span{color:#a78bfa}
+.subtitle{text-align:center;color:#aaa;margin-bottom:25px}
+.profile{
+width:80px;height:80px;border-radius:50%;
+background:linear-gradient(135deg,#7547dc,#a16bff);
+display:flex;align-items:center;justify-content:center;
+font-size:32px;font-weight:bold;margin:0 auto 25px
 }
-
-.logo {
-  text-align: center;
-  font-size: 26px;
-  font-weight: bold;
-  margin-bottom: 10px;
+.info{
+background:#090e1d;padding:16px;border-radius:10px;
+margin-bottom:14px;border:1px solid #343b55
 }
-
-.logo span {
-  color: #a78bfa;
+.label{color:#aaa;font-size:13px;margin-bottom:8px}
+.value{font-size:16px;overflow-wrap:anywhere}
+.status{color:#4ade80;font-weight:bold}
+input{
+width:100%;padding:13px;background:#090e1d;
+border:1px solid #343b55;border-radius:8px;color:white;
+outline:none;margin-top:10px
 }
-
-.subtitle {
-  text-align: center;
-  color: #aaa;
-  margin-bottom: 30px;
+input:focus{border-color:#a78bfa}
+button,.home{
+display:block;width:100%;padding:13px;border:0;
+border-radius:8px;text-align:center;text-decoration:none;
+font-weight:bold;cursor:pointer;margin-top:13px;font-size:15px
 }
-
-.profile {
-  width: 85px;
-  height: 85px;
-  background: linear-gradient(135deg, #7547dc, #a16bff);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 35px;
-  font-weight: bold;
-  margin: 0 auto 25px;
-}
-
-.info {
-  background: #090e1d;
-  padding: 17px;
-  border-radius: 10px;
-  margin-bottom: 15px;
-  border: 1px solid #343b55;
-}
-
-.label {
-  color: #aaa;
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.value {
-  font-size: 16px;
-  overflow-wrap: anywhere;
-}
-
-.status {
-  color: #4ade80;
-  font-weight: bold;
-}
-
-button, .home {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  border: 0;
-  border-radius: 8px;
-  text-align: center;
-  text-decoration: none;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 15px;
-  font-size: 15px;
-}
-
-.logout {
-  background: #7547dc;
-  color: white;
-}
-
-.home {
-  background: #25203b;
-  color: white;
-}
-
-button:disabled {
-  opacity: .6;
-  cursor: wait;
-}
-
-.message {
-  text-align: center;
-  color: #b69aff;
-  margin-top: 15px;
-}
+.save{background:#7547dc;color:white}
+.edit{background:#25203b;color:white}
+.logout{background:#39213b;color:white}
+.home{background:#25203b;color:white}
+button:disabled{opacity:.6;cursor:wait}
+.message{text-align:center;color:#b69aff;margin-top:15px;line-height:1.5}
 </style>
 </head>
 
 <body>
-
 <div class="card">
 
-  <div class="logo">AI <span>Smart Hub</span></div>
+<div class="logo">AI <span>Smart Hub</span></div>
+<p class="subtitle">Your Personal Account Dashboard</p>
 
-  <p class="subtitle">Welcome to your personal dashboard!</p>
+<div class="profile" id="profileInitial">M</div>
 
-  <div class="profile" id="profileInitial">M</div>
+<div class="info">
+<div class="label">Display Name</div>
+<div class="value" id="userName">Loading...</div>
+</div>
 
-  <div class="info">
-    <div class="label">Full Name</div>
-    <div class="value" id="userName">Mukaram</div>
-  </div>
+<div class="info">
+<div class="label">Email Address</div>
+<div class="value" id="userEmail">Loading...</div>
+</div>
 
-  <div class="info">
-    <div class="label">Email Address</div>
-    <div class="value" id="userEmail">Loading...</div>
-  </div>
+<div class="info">
+<div class="label">Account Status</div>
+<div class="value status" id="userStatus">Checking...</div>
+</div>
 
-  <div class="info">
-    <div class="label">Account Status</div>
-    <div class="value status" id="userStatus">Checking...</div>
-  </div>
+<div class="info" id="editSection" style="display:none">
+<div class="label">Change Your Display Name</div>
+<input id="newName" type="text" maxlength="50"
+placeholder="Enter your display name">
+<button class="save" id="saveButton">Save Profile</button>
+</div>
 
-  <button class="logout" id="logoutButton">Logout</button>
+<button class="edit" id="editButton">Edit Profile</button>
+<button class="logout" id="logoutButton">Logout</button>
+<a href="index.html" class="home">Back to Home</a>
 
-  <a href="index.html" class="home">Back to Home</a>
-
-  <p class="message" id="message"></p>
+<p class="message" id="message"></p>
 
 </div>
 
 <script>
-
 const SUPABASE_URL =
 "https://runtlgspwkfwulhpouxo.supabase.co";
 
@@ -169,66 +103,109 @@ const SUPABASE_KEY =
 "sb_publishable_30tEWzBmgfJezh-bHMk8Yg_hIGC5RqE";
 
 const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
 
-async function loadAccount() {
+let currentUser = null;
 
-  const { data, error } = await client.auth.getSession();
-
-  if (error || !data.session) {
-    location.replace("login.html");
-    return;
-  }
-
-  const user = data.session.user;
-
-  const name =
-    user.user_metadata?.full_name ||
-    user.user_metadata?.name ||
-    user.user_metadata?.display_name ||
-    "Mukaram";
-
-  document.getElementById("userName").textContent = name;
-
-  document.getElementById("userEmail").textContent =
-    user.email || "Not available";
-
-  document.getElementById("profileInitial").textContent =
-    name.charAt(0).toUpperCase();
-
-  document.getElementById("userStatus").textContent =
-    user.email_confirmed_at ? "Verified Account" : "Active";
+function displayName(user){
+return user.user_metadata?.full_name ||
+user.user_metadata?.name ||
+user.user_metadata?.display_name ||
+"Mukaram";
 }
 
-document.getElementById("logoutButton").addEventListener(
-  "click",
-  async function() {
+function showMessage(text){
+document.getElementById("message").textContent = text;
+}
 
-    const button = this;
+function updateProfile(user){
+currentUser = user;
 
-    button.disabled = true;
-    button.textContent = "Please wait...";
+const name = displayName(user);
 
-    const { error } = await client.auth.signOut();
+document.getElementById("userName").textContent = name;
+document.getElementById("userEmail").textContent = user.email || "Not available";
+document.getElementById("profileInitial").textContent =
+name.charAt(0).toUpperCase();
 
-    if (error) {
-      document.getElementById("message").textContent =
-        error.message;
+document.getElementById("userStatus").textContent =
+user.email_confirmed_at ? "Verified Account" : "Active";
 
-      button.disabled = false;
-      button.textContent = "Logout";
-      return;
-    }
+document.getElementById("newName").value = name;
+}
 
-    location.replace("login.html");
-  }
-);
+async function loadAccount(){
+const {data,error} = await client.auth.getSession();
+
+if(error || !data.session){
+location.replace("login.html");
+return;
+}
+
+updateProfile(data.session.user);
+}
+
+document.getElementById("editButton").addEventListener("click",()=>{
+const section = document.getElementById("editSection");
+
+section.style.display =
+section.style.display === "none" ? "block" : "none";
+
+showMessage("");
+});
+
+document.getElementById("saveButton").addEventListener("click",async()=>{
+const input = document.getElementById("newName");
+const button = document.getElementById("saveButton");
+const name = input.value.trim();
+
+if(!name){
+showMessage("Please enter your name.");
+return;
+}
+
+button.disabled = true;
+button.textContent = "Saving...";
+
+try{
+const {data,error} = await client.auth.updateUser({
+data:{full_name:name}
+});
+
+if(error) throw error;
+
+updateProfile(data.user);
+showMessage("Profile updated successfully!");
+document.getElementById("editSection").style.display = "none";
+
+}catch(error){
+showMessage(error.message);
+}finally{
+button.disabled = false;
+button.textContent = "Save Profile";
+}
+});
+
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+const button = document.getElementById("logoutButton");
+button.disabled = true;
+button.textContent = "Please wait...";
+
+const {error} = await client.auth.signOut();
+
+if(error){
+showMessage(error.message);
+button.disabled = false;
+button.textContent = "Logout";
+return;
+}
+
+location.replace("login.html");
+});
 
 loadAccount();
-
 </script>
-
 </body>
 </html>
