@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Bio Generator - AI Smart Hub</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .tool-container {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 30px;
+            background: #15152b;
+            border-radius: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background: #20203a;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 13px 25px;
+            background: #7655ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #20203a;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="tool-container">
+        <h1>AI Bio Generator</h1>
+        <p>Create a simple social media bio.</p>
+
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <input type="text" id="interest"
+            placeholder="Your interest (e.g. Technology, Education)">
+
+        <select id="platform">
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="TikTok">TikTok</option>
+        </select>
+
+        <button onclick="generateBio()">Generate Bio</button>
+
+        <div id="result">Your bio will appear here.</div>
+    </div>
+
+    <script>
+        function generateBio() {
+            const name = document.getElementById("name").value.trim();
+            const interest = document.getElementById("interest").value.trim();
+            const platform = document.getElementById("platform").value;
+            const result = document.getElementById("result");
+
+            if (!name || !interest) {
+                result.innerText = "Please enter your name and interest.";
+                return;
+            }
+
+            result.innerText =
+                "✨ " + name +
+                "\n💡 Passionate about " + interest +
+                "\n🚀 Sharing ideas and inspiration" +
+                "\n📱 " + platform + " Creator";
+        }
+    </script>
+
+</body>
+</html>
