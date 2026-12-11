@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Caption Generator | AI Smart Hub</title>
   <link rel="stylesheet" href="../style.css">
+
   <style>
     .tool-box {
       max-width: 700px;
@@ -15,7 +16,8 @@
       border: 1px solid #282943;
       border-radius: 16px;
     }
-    input, select, textarea {
+
+    input, select {
       width: 100%;
       padding: 14px;
       margin: 12px 0;
@@ -24,7 +26,9 @@
       background: #080914;
       color: white;
       font: inherit;
+      box-sizing: border-box;
     }
+
     button {
       background: #7c3aed;
       color: white;
@@ -33,13 +37,21 @@
       border-radius: 8px;
       cursor: pointer;
     }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     #result {
       margin-top: 20px;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
       color: #c4b5fd;
     }
   </style>
 </head>
+
 <body>
   <header class="navbar">
     <a href="../index.html" class="logo">AI <span>Smart Hub</span></a>
@@ -48,40 +60,76 @@
 
   <main class="tool-box">
     <h1>Caption Generator 📱</h1>
-    <p>Create social media caption ideas.</p>
+    <p>Create AI-powered social media captions.</p>
 
-    <input id="topic" placeholder="Enter your post topic">
+    <input
+      id="topic"
+      maxlength="1000"
+      placeholder="Enter your post topic"
+    >
 
     <select id="platform">
-      <option>Instagram</option>
-      <option>Facebook</option>
-      <option>TikTok</option>
-      <option>YouTube</option>
+      <option value="Instagram">Instagram</option>
+      <option value="Facebook">Facebook</option>
+      <option value="TikTok">TikTok</option>
+      <option value="YouTube">YouTube</option>
     </select>
 
-    <button onclick="generateCaption()">Generate Caption</button>
+    <button id="generateBtn" onclick="generateCaption()">
+      Generate Caption
+    </button>
 
     <div id="result"></div>
   </main>
 
   <script>
-    function generateCaption() {
+    async function generateCaption() {
       const topic = document.getElementById("topic").value.trim();
       const platform = document.getElementById("platform").value;
       const result = document.getElementById("result");
+      const button = document.getElementById("generateBtn");
 
       if (!topic) {
         result.textContent = "Please enter a topic first.";
         return;
       }
 
-      result.textContent =
-        "Caption idea for " + platform + ":\n\n" +
-        "✨ Discover something amazing about " + topic +
-        "!\n\nKeep learning, keep growing. 🚀\n\n" +
-        "#"+topic.replace(/[^a-zA-Z0-9]/g,"")+
-        " #Knowledge #Explore #Inspiration\n\n" +
-        "This is a basic demo, not real AI generation yet.";
+      button.disabled = true;
+      button.textContent = "Generating...";
+      result.textContent = "AI is creating your caption. Please wait...";
+
+      try {
+        const response = await fetch(
+          "https://ai-smart-hub-api.mukarmiokhan3214.workers.dev",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              topic: topic,
+              type: "engaging " + platform +
+                " social media caption with relevant emojis, hashtags and a call to action"
+            })
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Something went wrong.");
+        }
+
+        result.textContent = data.text || "No caption was generated.";
+
+      } catch (error) {
+        result.textContent =
+          "Error: " + error.message +
+          "\nPlease try again later.";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Generate Caption";
+      }
     }
   </script>
 </body>
