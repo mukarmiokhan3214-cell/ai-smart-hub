@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Email Writer | AI Smart Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .tool-box {
+      max-width: 700px;
+      margin: 70px auto;
+      padding: 30px;
+      background: #121326;
+      border: 1px solid #282943;
+      border-radius: 16px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 1px solid #393955;
+      background: #080914;
+      color: white;
+      font: inherit;
+    }
+    textarea { min-height: 110px; }
+    button {
+      background: #7c3aed;
+      color: white;
+      border: 0;
+      padding: 13px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #080914;
+      color: #c4b5fd;
+      border-radius: 8px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="../index.html" class="logo">AI <span>Smart Hub</span></a>
+    <a href="../index.html">Home</a>
+  </header>
+
+  <main class="tool-box">
+    <h1>AI Email Writer ✉️</h1>
+    <p>Create professional email drafts.</p>
+
+    <input id="recipient" placeholder="Who is the email for?">
+    <input id="subject" placeholder="Email subject">
+    <textarea id="details" placeholder="What do you want to say?"></textarea>
+
+    <select id="tone">
+      <option>Professional</option>
+      <option>Friendly</option>
+      <option>Formal</option>
+      <option>Simple</option>
+    </select>
+
+    <button onclick="generateEmail()">Generate Email</button>
+
+    <div id="result"></div>
+  </main>
+
+  <script>
+    function generateEmail() {
+      const recipient = document.getElementById("recipient").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const details = document.getElementById("details").value.trim();
+      const tone = document.getElementById("tone").value;
+      const result = document.getElementById("result");
+
+      if (!recipient || !subject || !details) {
+        result.textContent = "Please complete all fields.";
+        return;
+      }
+
+      result.textContent =
+        "Subject: " + subject + "\n\n" +
+        "Dear " + recipient + ",\n\n" +
+        details + "\n\n" +
+        "Thank you for your time.\n\n" +
+        "Best regards,\n[Your Name]\n\n" +
+        "Selected tone: " + tone +
+        "\n\nBasic demo — real AI connection coming soon.";
+    }
+  </script>
+</body>
+</html>
