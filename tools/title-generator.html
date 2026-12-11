@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YouTube Title Generator | AI Smart Hub</title>
   <link rel="stylesheet" href="../style.css">
+
   <style>
     .tool-box {
       max-width: 700px;
@@ -15,6 +16,7 @@
       border: 1px solid #282943;
       border-radius: 16px;
     }
+
     input, select {
       width: 100%;
       padding: 14px;
@@ -23,7 +25,10 @@
       border: 1px solid #393955;
       background: #080914;
       color: white;
+      box-sizing: border-box;
+      font: inherit;
     }
+
     button {
       background: #7c3aed;
       color: white;
@@ -32,6 +37,12 @@
       border-radius: 8px;
       cursor: pointer;
     }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     #result {
       margin-top: 20px;
       padding: 15px;
@@ -39,9 +50,11 @@
       color: #c4b5fd;
       border-radius: 8px;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
   </style>
 </head>
+
 <body>
   <header class="navbar">
     <a href="../index.html" class="logo">AI <span>Smart Hub</span></a>
@@ -50,9 +63,13 @@
 
   <main class="tool-box">
     <h1>YouTube Title Generator 🎬</h1>
-    <p>Create catchy YouTube title ideas.</p>
+    <p>Create catchy AI-powered YouTube titles.</p>
 
-    <input id="topic" placeholder="Enter your video topic">
+    <input
+      id="topic"
+      maxlength="1000"
+      placeholder="Enter your video topic"
+    >
 
     <select id="style">
       <option>Educational</option>
@@ -61,31 +78,62 @@
       <option>Tutorial</option>
     </select>
 
-    <button onclick="generateTitle()">Generate Titles</button>
+    <button id="generateBtn" onclick="generateTitle()">
+      Generate Titles
+    </button>
 
     <div id="result"></div>
   </main>
 
   <script>
-    function generateTitle() {
+    async function generateTitle() {
       const topic = document.getElementById("topic").value.trim();
       const style = document.getElementById("style").value;
       const result = document.getElementById("result");
+      const button = document.getElementById("generateBtn");
 
       if (!topic) {
         result.textContent = "Please enter your video topic.";
         return;
       }
 
-      result.textContent =
-        "Title ideas for " + topic + ":\n\n" +
-        "1. Everything You Need to Know About " + topic + "\n" +
-        "2. 5 Amazing Facts About " + topic + "\n" +
-        "3. The Ultimate " + topic + " Guide\n" +
-        "4. What Nobody Tells You About " + topic + "\n" +
-        "5. Discover the Secrets of " + topic +
-        "\n\nStyle: " + style +
-        "\n\nBasic demo — real AI connection coming soon.";
+      button.disabled = true;
+      button.textContent = "Generating...";
+      result.textContent = "AI is creating title ideas. Please wait...";
+
+      try {
+        const response = await fetch(
+          "https://ai-smart-hub-api.mukarmiokhan3214.workers.dev",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              topic: topic,
+              type: "Generate 10 catchy, original YouTube video title ideas in the " +
+                style + " style. Make them engaging, clear and relevant. " +
+                "Use a numbered list. Avoid misleading clickbait."
+            })
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Something went wrong.");
+        }
+
+        result.textContent = data.text || "No titles were generated.";
+
+      } catch (error) {
+        result.textContent =
+          "Error: " + error.message +
+          "\nPlease try again later.";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Generate Titles";
+      }
     }
   </script>
 </body>
