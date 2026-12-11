@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bio Generator | AI Smart Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .tool-box {
+      max-width: 700px;
+      margin: 70px auto;
+      padding: 30px;
+      background: #121326;
+      border: 1px solid #282943;
+      border-radius: 16px;
+    }
+    input, select {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 1px solid #393955;
+      background: #080914;
+      color: white;
+    }
+    button {
+      background: #7c3aed;
+      color: white;
+      border: 0;
+      padding: 13px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #080914;
+      color: #c4b5fd;
+      border-radius: 8px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="../index.html" class="logo">AI <span>Smart Hub</span></a>
+    <a href="../index.html">Home</a>
+  </header>
+
+  <main class="tool-box">
+    <h1>AI Bio Generator 👤</h1>
+    <p>Create a profile bio for your social media.</p>
+
+    <input id="name" placeholder="Enter your name">
+    <input id="profession" placeholder="Your profession or interest">
+
+    <select id="platform">
+      <option>Instagram</option>
+      <option>Facebook</option>
+      <option>LinkedIn</option>
+      <option>Fiverr</option>
+    </select>
+
+    <button onclick="generateBio()">Generate Bio</button>
+
+    <div id="result"></div>
+  </main>
+
+  <script>
+    function generateBio() {
+      const name = document.getElementById("name").value.trim();
+      const profession = document.getElementById("profession").value.trim();
+      const platform = document.getElementById("platform").value;
+      const result = document.getElementById("result");
+
+      if (!name || !profession) {
+        result.textContent = "Please enter your name and profession.";
+        return;
+      }
+
+      result.textContent =
+        "Bio idea for " + platform + ":\n\n" +
+        "👋 Hi, I'm " + name + "\n" +
+        "✨ Interested in " + profession + "\n" +
+        "🚀 Learning, growing and creating every day.\n\n" +
+        "This is a basic demo, not real AI generation yet.";
+    }
+  </script>
+</body>
+</html>
