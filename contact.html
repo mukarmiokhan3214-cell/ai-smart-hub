@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - AI Smart Hub</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .contact-container {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 30px;
+            background: #15152b;
+            border-radius: 15px;
+        }
+
+        .contact-container input,
+        .contact-container textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background: #20203a;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .contact-container button {
+            padding: 13px 25px;
+            background: #7655ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contact-container">
+        <h1>Contact Us</h1>
+        <p>Have a question or suggestion? Contact AI Smart Hub.</p>
+
+        <form action="https://formsubmit.co/mukarmiokhan3214@gmail.com" method="POST">
+
+            <input type="text" name="name"
+                placeholder="Your Name" required>
+
+            <input type="email" name="email"
+                placeholder="Your Email" required>
+
+            <textarea name="message" rows="5"
+                placeholder="Write your message..." required></textarea>
+
+            <input type="hidden" name="_subject"
+                value="AI Smart Hub Contact Message">
+
+            <button type="submit">Send Message</button>
+        </form>
+
+        <p><a href="index.html">Back to Home</a></p>
+    </div>
+
+</body>
+</html>
