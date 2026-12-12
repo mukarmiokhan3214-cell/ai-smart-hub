@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Smart Hub Blog | AI Tips & Guides</title>
+<meta name="description" content="Explore practical guides about AI writing tools, content creation, productivity and digital skills.">
+<link rel="stylesheet" href="style.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #090909;
+    color: #f5f1e8;
+    font-family: Arial, sans-serif;
+}
+
+.blog-container {
+    max-width: 1100px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+.blog-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.blog-header h1 {
+    color: #d6b477;
+    font-size: 40px;
+}
+
+.blog-header p {
+    color: #bbb;
+    line-height: 1.7;
+}
+
+.search-box {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 15px;
+    border: 1px solid #9d7b42;
+    border-radius: 9px;
+    background: #181818;
+    color: white;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.blog-card {
+    background: #151515;
+    border: 1px solid #39312a;
+    border-radius: 15px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.blog-card:hover {
+    border-color: #d6b477;
+    transform: translateY(-4px);
+}
+
+.blog-card h2 {
+    color: #d6b477;
+    font-size: 21px;
+    line-height: 1.5;
+}
+
+.blog-card p {
+    color: #bbb;
+    line-height: 1.7;
+}
+
+.blog-card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #d6b477;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.blog-card a:hover {
+    text-decoration: underline;
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    color: #bbb;
+    padding: 30px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 35px;
+    color: #d6b477;
+    text-decoration: none;
+}
+
+@media(max-width:600px) {
+    .blog-header h1 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="blog-container">
+
+    <header class="blog-header">
+        <h1>AI Smart Hub Blog</h1>
+        <p>
+            Discover helpful guides, AI tips and practical ideas
+            to improve your writing and digital productivity.
+        </p>
+
+        <input
+            type="search"
+            id="blogSearch"
+            class="search-box"
+            placeholder="Search articles..."
+            aria-label="Search blog articles"
+        >
+    </header>
+
+    <section class="blog-grid" id="blogGrid">
+
+        <article class="blog-card">
+            <h2>How to Use AI Writing Tools Effectively</h2>
+            <p>
+                Learn how to write clearer prompts, review AI-generated
+                drafts and improve your writing workflow.
+            </p>
+            <a href="blog/ai-writing-tools.html">Read Article →</a>
+        </article>
+
+        <article class="blog-card">
+            <h2>How to Create Better Social Media Captions</h2>
+            <p>
+                Explore practical ways to write engaging captions
+                that communicate your message clearly.
+            </p>
+            <a href="blog/social-media-captions.html">Read Article →</a>
+        </article>
+
+        <article class="blog-card">
+            <h2>How AI Tools Can Improve Productivity</h2>
+            <p>
+                Discover ways to organize everyday writing tasks
+                and use AI tools as productivity assistants.
+            </p>
+            <a href="blog/ai-productivity.html">Read Article →</a>
+        </article>
+
+    </section>
+
+    <p class="no-results" id="noResults">
+        No articles found. Try another search.
+    </p>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+
+</main>
+
+<script>
+const searchInput = document.getElementById("blogSearch");
+const cards = document.querySelectorAll(".blog-card");
+const noResults = document.getElementById("noResults");
+
+searchInput.addEventListener("input", function () {
+    const query = this.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const matches = card.textContent.toLowerCase().includes(query);
+        card.style.display = matches ? "" : "none";
+        if (matches) visibleCount++;
+    });
+
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
+});
+</script>
+
+</body>
+</html>
