@@ -125,9 +125,7 @@ a{text-decoration:none;color:inherit}
   margin-bottom:25px;
 }
 
-.hero h1 span{
-  color:var(--gold);
-}
+.hero h1 span{color:var(--gold)}
 
 .hero p{
   max-width:570px;
@@ -298,6 +296,7 @@ a{text-decoration:none;color:inherit}
 }
 
 .about h2{font-size:29px;margin-bottom:15px}
+
 .about p{
   color:var(--muted);
   max-width:650px;
@@ -306,18 +305,24 @@ a{text-decoration:none;color:inherit}
 }
 
 footer{
-  padding:28px 7%;
+  padding:30px 7%;
   border-top:1px solid #25221c;
   display:flex;
   justify-content:space-between;
+  align-items:center;
   flex-wrap:wrap;
-  gap:15px;
+  gap:20px;
   color:var(--muted);
   font-size:12px;
 }
 
-footer a{margin-left:18px}
-footer a:hover{color:var(--gold)}
+.footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.footer-links a:hover{color:var(--gold)}
 
 @media(max-width:900px){
   .tool-grid{grid-template-columns:repeat(2,1fr)}
@@ -337,7 +342,8 @@ footer a:hover{color:var(--gold)}
   .tool-grid{grid-template-columns:1fr}
   .section-top{align-items:flex-start;flex-direction:column}
   .banner{margin:0 6% 65px;padding:40px 20px}
-  footer{padding:25px 6%}
+  footer{padding:25px 6%;flex-direction:column;align-items:flex-start}
+  .footer-links{gap:14px}
 }
 </style>
 </head>
@@ -350,6 +356,7 @@ footer a:hover{color:var(--gold)}
   <nav class="nav-links">
     <a href="index.html">Home</a>
     <a href="all-tools.html">All Tools</a>
+    <a href="blog.html">Blog</a>
     <a href="#about">About</a>
 
     <a href="login.html" id="loginButton" class="nav-btn">
@@ -470,15 +477,23 @@ footer a:hover{color:var(--gold)}
     in one convenient place. Our goal is to make everyday
     digital tasks easier, faster and more accessible.
   </p>
+  <p style="margin-top:18px">
+    <a href="about.html" style="color:#c8a96e">Learn More About Us →</a>
+  </p>
 </section>
 
 </main>
 
 <footer>
   <p>© 2026 AI Smart Hub. All rights reserved.</p>
-  <div>
-    <a href="privacy.html">Privacy Policy</a>
+
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="blog.html">Blog</a>
     <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms & Conditions</a>
   </div>
 </footer>
 
