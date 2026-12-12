@@ -2,127 +2,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Text Writer | AI Smart Hub</title>
-  <link rel="stylesheet" href="../style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Text Writer | AI Smart Hub</title>
+<link rel="stylesheet" href="../style.css">
 
-  <style>
-    .writer {
-      max-width: 750px;
-      margin: 70px auto;
-      padding: 25px;
-      background: #121326;
-      border: 1px solid #282943;
-      border-radius: 16px;
-    }
-
-    .writer textarea, .writer select {
-      width: 100%;
-      padding: 14px;
-      margin: 12px 0;
-      background: #080914;
-      color: white;
-      border: 1px solid #393955;
-      border-radius: 8px;
-      font: inherit;
-      box-sizing: border-box;
-    }
-
-    .writer textarea { min-height: 140px; }
-
-    .writer button {
-      padding: 13px 20px;
-      background: #7c3aed;
-      color: white;
-      border: 0;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    #result {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      margin-top: 20px;
-      color: #c4b5fd;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#090909;
+  color:#f5f1e8;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  background:#101010;
+  border-bottom:1px solid #302a20;
+}
+.logo{font-size:22px;font-weight:bold;color:#d8b878;text-decoration:none}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#c9c3b7;text-decoration:none;font-size:14px}
+nav a:hover{color:#e5c78e}
+.container{
+  max-width:850px;
+  margin:65px auto;
+  padding:0 20px;
+}
+.heading{text-align:center;margin-bottom:35px}
+.heading small{color:#d8b878;letter-spacing:3px}
+.heading h1{font-size:38px;margin:15px 0}
+.heading h1 span{color:#d8b878}
+.heading p{color:#aaa;line-height:1.7}
+.tool-box{
+  background:linear-gradient(145deg,#191919,#101010);
+  border:1px solid #393020;
+  border-radius:18px;
+  padding:30px;
+  box-shadow:0 15px 45px #000;
+}
+label{display:block;margin:15px 0 10px;color:#e5c78e}
+textarea,select{
+  width:100%;
+  background:#0c0c0c;
+  border:1px solid #51442c;
+  color:white;
+  border-radius:10px;
+  padding:15px;
+  font-size:15px;
+  outline:none;
+}
+textarea{min-height:150px;resize:vertical}
+textarea:focus,select:focus{border-color:#d8b878}
+button{
+  background:linear-gradient(135deg,#e5c78e,#b58b4c);
+  color:#111;
+  border:0;
+  padding:14px 22px;
+  border-radius:9px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:20px;
+}
+button:disabled{opacity:.6;cursor:not-allowed}
+#result{
+  display:none;
+  margin-top:25px;
+  padding:20px;
+  background:#0c0c0c;
+  border:1px solid #51442c;
+  border-radius:12px;
+  line-height:1.8;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+#status{color:#d8b878;margin-top:15px;font-size:14px}
+.copy-btn{margin-top:15px}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#888;
+  border-top:1px solid #302a20;
+  font-size:13px;
+}
+@media(max-width:600px){
+  header{justify-content:center}
+  .heading h1{font-size:30px}
+  .tool-box{padding:20px}
+}
+</style>
 </head>
 
 <body>
-  <header class="navbar">
-    <a href="../index.html" class="logo">AI <span>Smart Hub</span></a>
-    <a href="../index.html">Home</a>
-  </header>
 
-  <main class="writer">
-    <h1>AI Text Writer ✍️</h1>
-    <p>Enter your topic to create AI-generated content.</p>
+<header>
+<a class="logo" href="../index.html">✦ AI SMART HUB</a>
+<nav>
+<a href="../index.html">Home</a>
+<a href="../all-tools.html">All Tools</a>
+<a href="../account.html">My Account</a>
+</nav>
+</header>
 
-    <textarea id="topic" maxlength="1000"
-      placeholder="Enter your topic..."></textarea>
+<main class="container">
 
-    <select id="type">
-      <option value="paragraph">Paragraph</option>
-      <option value="article outline">Article outline</option>
-      <option value="short description">Short description</option>
-    </select>
+<div class="heading">
+<small>AI WRITING ASSISTANT</small>
+<h1>AI <span>Text Writer</span></h1>
+<p>Turn your ideas into clear, creative and useful content with AI.</p>
+</div>
 
-    <button id="generateBtn" onclick="generateText()">
-      Generate Text
-    </button>
+<div class="tool-box">
 
-    <div id="result"></div>
-  </main>
+<label for="topic">Enter Your Topic</label>
+<textarea id="topic" placeholder="Example: Benefits of learning computer skills..."></textarea>
 
-  <script>
-    async function generateText() {
-      const topic = document.getElementById("topic").value.trim();
-      const type = document.getElementById("type").value;
-      const result = document.getElementById("result");
-      const button = document.getElementById("generateBtn");
+<label for="type">Choose Content Type</label>
+<select id="type">
+<option value="paragraph">Paragraph</option>
+<option value="article">Article</option>
+<option value="essay">Essay</option>
+<option value="short description">Short Description</option>
+<option value="creative content">Creative Content</option>
+</select>
 
-      if (!topic) {
-        result.textContent = "Please enter a topic first.";
-        return;
+<button id="generateBtn" onclick="generateText()">Generate Text ✨</button>
+
+<div id="status"></div>
+<div id="result"></div>
+
+<button class="copy-btn" id="copyBtn" onclick="copyText()" style="display:none">
+Copy Text
+</button>
+
+</div>
+</main>
+
+<footer>
+© 2026 AI Smart Hub. All rights reserved.
+</footer>
+
+<script>
+async function generateText(){
+
+  const topic = document.getElementById("topic").value.trim();
+  const type = document.getElementById("type").value;
+  const button = document.getElementById("generateBtn");
+  const status = document.getElementById("status");
+  const result = document.getElementById("result");
+  const copyBtn = document.getElementById("copyBtn");
+
+  if(!topic){
+    status.textContent = "Please enter your topic first.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Generating...";
+  status.textContent = "AI is creating your content. Please wait...";
+  result.style.display = "none";
+  copyBtn.style.display = "none";
+
+  try{
+    const response = await fetch(
+      "https://ai-smart-hub-api.mukarmi3214.workers.dev",
+      {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({topic:topic,type:type})
       }
+    );
 
-      button.disabled = true;
-      button.textContent = "Generating...";
-      result.textContent = "Please wait. AI is writing your content...";
+    const data = await response.json();
 
-      try {
-        const response = await fetch(
-          "https://ai-smart-hub-api.mukarmiokhan3214.workers.dev",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              topic: topic,
-              type: type
-            })
-          }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.error || "Something went wrong.");
-        }
-
-        result.textContent = data.text || "No text was generated.";
-
-      } catch (error) {
-        result.textContent =
-          "Error: " + error.message +
-          "\nPlease try again later.";
-      } finally {
-        button.disabled = false;
-        button.textContent = "Generate Text";
-      }
+    if(!response.ok){
+      throw new Error(data.error || "Generation failed.");
     }
-  </script>
+
+    result.textContent = data.text;
+    result.style.display = "block";
+    copyBtn.style.display = "inline-block";
+    status.textContent = "Your content is ready!";
+
+  }catch(error){
+    status.textContent = error.message || "Something went wrong. Please try again.";
+  }
+
+  button.disabled = false;
+  button.textContent = "Generate Text ✨";
+}
+
+async function copyText(){
+  const text = document.getElementById("result").innerText;
+  try{
+    await navigator.clipboard.writeText(text);
+    document.getElementById("status").textContent = "Text copied successfully!";
+  }catch(error){
+    document.getElementById("status").textContent = "Copy not available in this browser.";
+  }
+}
+</script>
+
 </body>
 </html>
